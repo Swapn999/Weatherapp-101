@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2d3436;
+            margin-bottom: 30px;
+        }
+        
+        .search-form {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        input[type="text"] {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            width: 250px;
+            margin-right: 10px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #0984e3;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #74b9ff;
+        }
+        
+        .weather-info {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .weather-icon {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+        
+        .temperature {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2d3436;
+            margin: 10px 0;
+        }
+        
+        .description {
+            font-size: 24px;
+            color: #636e72;
+            text-transform: capitalize;
+            margin: 10px 0;
+        }
+        
+        .city-name {
+            font-size: 28px;
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+        
+        .date {
+            font-size: 18px;
+            color: #636e72;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌤️ Weather App</h1>
+        
+        <!-- City Search Form -->
+        <form method="POST" class="search-form">
+            {% csrf_token %}
+            <input type="text" name="city" placeholder="Enter city name..." required>
+            <button type="submit">Get Weather</button>
+        </form>
+        
+        <!-- Weather Information Display -->
+        <div class="weather-info">
+            <div class="city-name">📍 {{ city|title }}</div>
+            
+            <div class="weather-icon">
+                <img src="https://openweathermap.org/img/wn/{{ icon }}@2x.png" alt="{{ description }}">
+            </div>
+            
+            <div class="temperature">{{ temp|floatformat:1 }}°C</div>
+            
+            <div class="description">{{ description }}</div>
+            
+            <div class="date">📅 {{ day|date:"F d, Y" }}</div>
+        </div>
+    </div>
+</body>
+</html>
